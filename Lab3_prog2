@@ -1,0 +1,58 @@
+import java.util.Scanner;
+
+public class Car {
+    private String make;
+    private String model;
+    private int year;
+
+    public Car(String make, String model, int year) {
+        this.make = make;
+        this.model = model;
+        this.year = year;
+    }
+
+    public void displayInfo() {
+        System.out.println("Car: " + year + " " + make + " " + model);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("How many cars do you want to enter? ");
+        int n = scanner.nextInt();
+        scanner.nextLine();
+
+        Car[] cars = new Car[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for car " + (i + 1) + ":");
+
+            System.out.print("Make: ");
+            String make = scanner.nextLine();
+
+            System.out.print("Model: ");
+            String model = scanner.nextLine();
+
+            System.out.print("Year: ");
+            int year = scanner.nextInt();
+            scanner.nextLine(); 
+
+            cars[i] = new Car(make, model, year);
+        }
+
+        System.out.println("\nCars entered:");
+        for (Car car : cars) {
+            car.displayInfo();
+        }
+
+        if (n > 1) cars[1] = null;  
+        if (n > 3) cars[3] = null;  
+
+        
+        System.gc();
+
+        System.out.println("\nGarbage collector requested.");
+
+        scanner.close();
+    }
+}
